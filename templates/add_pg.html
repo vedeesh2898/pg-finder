@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add PG | PG Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="navbar">
+    <div class="logo">PG Finder</div>
+    <div class="navbar-right">
+        <div class="tagline">Find the best PG near your college</div>
+        <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="search-section">
+        <h1>Add New PG</h1>
+        <form class="form-column" method="post" action="{{ url_for('add_pg') }}">
+            <input type="text" name="name" placeholder="PG Name" required>
+            <input type="text" name="location" placeholder="Full Location (Landmark, Area)" required>
+            <input type="text" name="city_keyword" placeholder="Short location keyword (e.g. lpu, kothagudem)" required>
+            <select name="type" required>
+                <option value="">PG Type</option>
+                <option value="boys">Boys</option>
+                <option value="girls">Girls</option>
+                <option value="co-ed">Co-ed</option>
+            </select>
+            <input type="number" name="price" placeholder="Price per month (₹)" required>
+            <input type="text" name="sharing" placeholder="Sharing (e.g. 2 / 3 / 4 sharing)" required>
+            <input type="text" name="amenities" placeholder="Amenities (comma separated)" required>
+            <input type="text" name="contact" placeholder="Contact Number" required>
+            <button type="submit">Save PG</button>
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>Made by Burra Vedeesh Goud 👨‍💻 | PG Finder Project</p>
+</footer>
+
+</body>
+</html>

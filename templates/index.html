@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PG Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">PG Finder</div>
+        <div class="navbar-right">
+            <div class="tagline">Find the best PG near your college</div>
+            <a class="nav-link" href="{{ url_for('add_pg') }}">Add PG</a>
+        </div>
+    </header>
+    
+
+<main class="container">
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash-box">
+              {% for msg in messages %}
+                <div class="flash-msg">{{ msg }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+    
+    <section class="search-section">
+        <h1>Search PGs</h1>
+        <form class="search-row" method="get" action="/">
+            <button type="submit">Search</button>
+            <a class="clear-link" href="{{ url_for('home') }}">Clear</a>
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Enter location (e.g. LPU, Kothagudem)"
+                value="{{ location_value or '' }}"
+            >
+            <select name="type">
+                <option value="">PG Type</option>
+                <option value="boys"  {% if type_value=='boys' %}selected{% endif %}>Boys</option>
+                <option value="girls" {% if type_value=='girls' %}selected{% endif %}>Girls</option>
+                <option value="co-ed" {% if type_value=='co-ed' %}selected{% endif %}>Co-ed</option>
+            </select>
+            <select name="budget">
+                <option value="">Budget</option>
+                <option value="5000"  {% if budget_value=='5000' %}selected{% endif %}>Below ₹5,000</option>
+                <option value="8000"  {% if budget_value=='8000' %}selected{% endif %}>Below ₹8,000</option>
+                <option value="12000" {% if budget_value=='12000' %}selected{% endif %}>Below ₹12,000</option>
+            </select>
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <section class="results-section">
+        <h2>Available PGs</h2>
+        <div class="pg-list">
+            {% if pg_list|length == 0 %}
+                <p>No PGs found. Try changing filters.</p>
+            {% else %}
+                {% for pg in pg_list %}
+                    <div class="pg-card">
+                        <div class="pg-name">{{ pg.name }}</div>
+                        <div class="pg-location">{{ pg.location }}</div>
+                        <div class="pg-meta">
+                            <span>₹{{ pg.price }} / month</span>
+                            <span>{{ pg.sharing }}</span>
+                        </div>
+                        <div class="pg-amenities">
+                            Amenities: {{ pg.amenities }}
+                        </div>
+                        <div class="pg-contact">
+                            <span class="badge">{{ pg.type.upper() }} PG</span>
+                            <a href="tel:{{ pg.contact }}">Call: {{ pg.contact }}</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>Made by Burra Vedeesh Goud 👨‍💻 | PG Finder Project</p>
+</footer>
+
+</body>
+</html>
